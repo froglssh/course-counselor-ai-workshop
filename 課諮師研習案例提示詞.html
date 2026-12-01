@@ -6010,16 +6010,26 @@ function showCopyToast(titleMsg, kbRefs, tKey) {
   const kbLine = (kbRefs && kbRefs.length) ? `📚 建議掛載／上傳：${kbRefs.join('、')}` : '';
   let launchHtml = '';
   if (tKey === 'local_agent') {
-    launchHtml = `<span class="toast-sub">💻 請貼入本機 AI 工作區（Codex / Antigravity / Claude Code）</span>`;
+    launchHtml = `<span class="toast-sub">💻 點擊按鈕可直接喚起本機已安裝之桌面程式（若瀏覽器詢問請點允許）：</span>` +
+      `<div class="toast-actions">` +
+      `<a class="ai-launch-btn" href="codex://threads/new">⚡ 開啟 Codex ↗</a>` +
+      `<a class="ai-launch-btn" href="antigravity://">🚀 開啟 Antigravity ↗</a>` +
+      `<a class="ai-launch-btn" href="claude://claude.ai/new">🟣 開啟 Claude 桌面版 ↗</a>` +
+      `<a class="ai-launch-btn" href="claude://code/new">💻 開啟 Claude Code ↗</a>` +
+      `</div>`;
   } else if (tKey === 'web_llm') {
-    launchHtml = `<div class="toast-actions"><a class="ai-launch-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a><a class="ai-launch-btn" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 開啟 ChatGPT ↗</a></div>`;
+    launchHtml = `<div class="toast-actions">` +
+      `<a class="ai-launch-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>` +
+      `<a class="ai-launch-btn" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 開啟 ChatGPT ↗</a>` +
+      `<a class="ai-launch-btn" href="https://claude.ai/" target="_blank" rel="noopener">🟠 開啟 Claude ↗</a>` +
+      `</div>`;
   } else {
     launchHtml = `<div class="toast-actions"><a class="ai-launch-btn" href="https://notebooklm.google.com/" target="_blank" rel="noopener">📓 開啟 NotebookLM ↗</a></div>`;
   }
   el.innerHTML = `<div>${escapeHtml(titleMsg)}</div>${kbLine ? `<div class="toast-sub">${escapeHtml(kbLine)}</div>` : ''}${launchHtml}`;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 4600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 5500);
 }
 
 function savePrefs(patch) {
